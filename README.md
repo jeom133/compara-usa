@@ -1,22 +1,32 @@
 # ComparaUSA
 
-Sitio web en español para buscar productos en diez comercios de Estados Unidos.
+Comparador en español de productos y ofertas de comercios de Estados Unidos.
 
-## Funciones actuales
-- Interfaz adaptable a móviles y escritorio.
-- Búsqueda que abre resultados en Amazon, Walmart, Best Buy, Target, Costco, Sam's Club, Home Depot, Lowe's, B&H Photo y Newegg.
-- Comparador manual: permite registrar precio y envío verificados por el usuario, ordenar por total y quitar registros.
-- Los importes manuales se guardan localmente en el navegador.
-- No se muestran precios de ejemplo ni ofertas inventadas.
+## Funciones
+- Búsqueda desde una sola página y resultados unificados.
+- Tarjetas de producto con imagen, nombre, comercio, precio, entrega, calificación y enlace de oferta cuando la fuente los proporciona.
+- Comparador manual de precio + envío como respaldo.
+- No inventa precios ni ofertas.
 
-## Estado de los precios automáticos
-La comparación automática entre tiendas todavía requiere credenciales y/o aprobación de proveedores de datos. GitHub Pages es alojamiento estático y no debe contener claves secretas. No se debe consultar ni extraer datos de tiendas mediante métodos que incumplan sus condiciones.
+## Activar precios automáticos
+La interfaz está preparada para consultar un backend Cloudflare Worker. El Worker consulta Google Shopping mediante SerpApi y mantiene la clave privada fuera del navegador.
 
-## Publicación
-El workflow `.github/workflows/pages.yml` publica el sitio en GitHub Pages al hacer push a `main`.
+1. Crear cuenta en Cloudflare y abrir Workers & Pages.
+2. Desplegar este repositorio como Worker usando Wrangler, o crear un Worker llamado `compara-usa-api` y pegar el contenido de `worker.js`.
+3. En Settings > Variables and Secrets del Worker, añadir el secreto `SERPAPI_KEY` con la clave privada de SerpApi.
+4. Desplegar el Worker y copiar su URL pública.
+5. En `index.html`, cambiar `API_URL` por esa URL y publicar el cambio.
 
-## Próximos pasos
-1. Obtener acceso autorizado a una fuente de catálogo/precios (por ejemplo, una API con plan gratuito o prueba).
-2. Crear un backend seguro para guardar las claves fuera del navegador.
-3. Normalizar productos por UPC/GTIN o número de modelo y mostrar precio, envío, disponibilidad, tienda, vendedor y hora de actualización.
-4. Incorporar tiendas adicionales cuando se apruebe el acceso.
+Comandos Wrangler desde un entorno autenticado:
+```bash
+npx wrangler deploy
+npx wrangler secret put SERPAPI_KEY
+```
+
+SerpApi anuncia un plan gratuito de 250 búsquedas mensuales; consulta sus condiciones y límites vigentes. Google Shopping no garantiza que todas las tiendas aparezcan en cada búsqueda. Precios, envío y existencias pueden cambiar.
+
+## Seguridad y precisión
+- Nunca colocar la clave `SERPAPI_KEY` en el HTML, repositorio ni mensajes.
+- Confirmar vendedor, modelo, condición, envío, impuestos y disponibilidad en el comercio antes de comprar.
+- La cobertura depende de los resultados devueltos por la fuente y de los permisos de cada comercio.
+- GitHub Pages es alojamiento estático; la clave se mantiene en el Worker, no en el navegador.
