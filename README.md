@@ -25,6 +25,9 @@ npx wrangler secret put SERPAPI_KEY
 
 SerpApi anuncia un plan gratuito de 250 búsquedas mensuales; consulta sus condiciones y límites vigentes. Google Shopping no garantiza que todas las tiendas aparezcan en cada búsqueda. Precios, envío y existencias pueden cambiar.
 
+## Estado de publicación
+La página se publica automáticamente desde la rama `main` mediante GitHub Actions. Si una publicación falla, revisa la ejecución más reciente antes de probar cambios en el navegador.
+
 ## Seguridad y precisión
 - Nunca colocar la clave `SERPAPI_KEY` en el HTML, repositorio ni mensajes.
 - Confirmar vendedor, modelo, condición, envío, impuestos y disponibilidad en el comercio antes de comprar.
