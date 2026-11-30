@@ -21,21 +21,89 @@
 </div></section></div>
 <footer class="footer"><div class="footrow"><span>© <span id="year"></span> ComparaUSA. Información sujeta a cambios en cada comercio.</span><span><a href="mailto:hola@compara-usa.example">Contacto</a> · Sitio independiente, no afiliado a las tiendas listadas.</span></div></footer></main>
 <script>
-const shops=[
-{name:"Amazon",tag:"Búsqueda web",url:q=>"https://www.amazon.com/s?k="+q},
-{name:"Walmart",tag:"Búsqueda web",url:q=>"https://www.walmart.com/search?q="+q},
-{name:"Best Buy",tag:"Electrónica",url:q=>"https://www.bestbuy.com/site/searchpage.jsp?st="+q},
-{name:"Target",tag:"Búsqueda web",url:q=>"https://www.target.com/s?searchTerm="+q},
-{name:"Costco",tag:"Membresía",url:q=>"https://www.costco.com/CatalogSearch?keyword="+q},
-{name:"Sam’s Club",tag:"Membresía",url:q=>"https://www.samsclub.com/s/"+q},
-{name:"Home Depot",tag:"Hogar y herramientas",url:q=>"https://www.homedepot.com/s/"+q},
-{name:"Lowe’s",tag:"Hogar y herramientas",url:q=>"https://www.lowes.com/search?searchTerm="+q},
-{name:"B&H Photo",tag:"Foto y tecnología",url:q=>"https://www.bhphotovideo.com/c/search?q="+q},
-{name:"Newegg",tag:"Tecnología",url:q=>"https://www.newegg.com/p/pl?d="+q}
+"use strict";
+const shops = [
+  {name:"Amazon",tag:"Búsqueda web",url:q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)},
+  {name:"Walmart",tag:"Búsqueda web",url:q=>"https://www.walmart.com/search?q="+encodeURIComponent(q)},
+  {name:"Best Buy",tag:"Electrónica",url:q=>"https://www.bestbuy.com/site/searchpage.jsp?st="+encodeURIComponent(q)},
+  {name:"Target",tag:"Búsqueda web",url:q=>"https://www.target.com/s?searchTerm="+encodeURIComponent(q)},
+  {name:"Costco",tag:"Membresía",url:q=>"https://www.costco.com/CatalogSearch?keyword="+encodeURIComponent(q)},
+  {name:"Sam’s Club",tag:"Membresía",url:q=>"https://www.samsclub.com/s/"+encodeURIComponent(q)},
+  {name:"Home Depot",tag:"Hogar y herramientas",url:q=>"https://www.homedepot.com/s/"+encodeURIComponent(q)},
+  {name:"Lowe’s",tag:"Hogar y herramientas",url:q=>"https://www.lowes.com/search?searchTerm="+encodeURIComponent(q)},
+  {name:"B&H Photo",tag:"Foto y tecnología",url:q=>"https://www.bhphotovideo.com/c/search?q="+encodeURIComponent(q)},
+  {name:"Newegg",tag:"Tecnología",url:q=>"https://www.newegg.com/p/pl?d="+encodeURIComponent(q)}
 ];
-const list=document.getElementById("storeList");list.innerHTML=shops.map(s=>'<div class="store"><b>'+s.name+'</b><span class="tag">'+s.tag+'</span></div>').join("");
-document.getElementById("year").textContent=new Date().getFullYear();
-function search(q){const enc=encodeURIComponent(q);document.getElementById("results").className="";document.getElementById("results").innerHTML='<h2 class="results-title">Tiendas para “'+q.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))+'”</h2><p class="muted">Selecciona una tienda para consultar sus resultados actuales.</p><div class="retailergrid">'+shops.map(s=>'<a class="retailer" target="_blank" rel="noopener noreferrer" href="'+s.url(enc)+'">'+s.name+' <span>Buscar ↗</span></a>').join("")+'</div>'}
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("query").value.trim();if(q)search(q)});
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["compare","deals","about"].forEach(k=>document.getElementById(k+"Panel").classList.toggle("hidden",k!==b.dataset.tab))}));
+
+const storeList = document.getElementById("storeList");
+const results = document.getElementById("results");
+const form = document.getElementById("searchForm");
+const input = document.getElementById("query");
+
+shops.forEach(shop => {
+  const item = document.createElement("div");
+  item.className = "store";
+  const name = document.createElement("b");
+  name.textContent = shop.name;
+  const tag = document.createElement("span");
+  tag.className = "tag";
+  tag.textContent = shop.tag;
+  item.append(name, tag);
+  storeList.appendChild(item);
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function runSearch() {
+  const query = input.value.trim();
+  if (!query) {
+    input.focus();
+    input.setCustomValidity("Escribe el producto que quieres buscar.");
+    input.reportValidity();
+    return;
+  }
+  input.setCustomValidity("");
+  results.replaceChildren();
+
+  const heading = document.createElement("h2");
+  heading.className = "results-title";
+  heading.textContent = 'Tiendas para "' + query + '"';
+  const description = document.createElement("p");
+  description.className = "muted";
+  description.textContent = "Elige una tienda para consultar sus resultados y precios actuales.";
+  const grid = document.createElement("div");
+  grid.className = "retailergrid";
+
+  shops.forEach(shop => {
+    const link = document.createElement("a");
+    link.className = "retailer";
+    link.href = shop.url(query);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    const label = document.createElement("b");
+    label.textContent = shop.name;
+    const action = document.createElement("span");
+    action.textContent = "Buscar ↗";
+    link.append(label, action);
+    grid.appendChild(link);
+  });
+
+  results.append(heading, description, grid);
+  results.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  runSearch();
+});
+input.addEventListener("input", () => input.setCustomValidity(""));
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab => tab.classList.toggle("active", tab === button));
+    ["compare", "deals", "about"].forEach(name => {
+      document.getElementById(name + "Panel").classList.toggle("hidden", name !== button.dataset.tab);
+    });
+  });
+});
 </script></body></html>
