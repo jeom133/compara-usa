@@ -34,7 +34,8 @@
 <footer class="footer"><div class="footrow"><span>© <span id="year"></span> ComparaUSA. Información sujeta a cambios en cada comercio.</span><span><a href="mailto:hola@compara-usa.example">Contacto</a> · Sitio independiente, no afiliado a las tiendas listadas.</span></div></footer></main>
 <script>
 "use strict";
-const API_URL = "https://compara-usa-api.jeom-jimmy.workers.dev"; // URL del Cloudflare Worker, se configura tras desplegarlo.\nconst shops = [
+const API_URL = "https://compara-usa-api.jeom-jimmy.workers.dev"; // URL del Cloudflare Worker, se configura tras desplegarlo.
+const shops = [
   {name:"Amazon",tag:"Búsqueda web",url:q=>"https://www.amazon.com/s?k="+encodeURIComponent(q)},
   {name:"Walmart",tag:"Búsqueda web",url:q=>"https://www.walmart.com/search?q="+encodeURIComponent(q)},
   {name:"Best Buy",tag:"Electrónica",url:q=>"https://www.bestbuy.com/site/searchpage.jsp?st="+encodeURIComponent(q)},
