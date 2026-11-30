@@ -11,14 +11,14 @@
 </style></head>
 <body>
 <header class="top"><div class="nav"><div class="logo">🔎 Compara<i>USA</i></div><div class="navtag">COMPARA · DECIDE · AHORRA</div></div></header>
-<section class="hero"><div class="inner"><div class="eyebrow">COMPRAS INTELIGENTES EN ESTADOS UNIDOS</div><h1>Encuentra dónde<br>comprar mejor.</h1><p>Busca un producto y consulta las principales tiendas de Estados Unidos desde un solo lugar. Compara el precio final antes de comprar.</p><form class="searchbox" id="searchForm"><input id="query" type="search" placeholder="Ej. iPhone 16 Pro, taladro DeWalt, TV Samsung…" required><button type="submit">Buscar producto →</button></form><div class="hint">Consejo: escribe marca + modelo para obtener resultados más precisos.</div></div></section>
-<main class="wrap"><section class="metrics"><div class="metric"><strong>10 tiendas</strong><span>Principales comercios de EE. UU.</span></div><div class="metric"><strong>Sin precios falsos</strong><span>Transparencia sobre los datos</span></div><div class="metric"><strong>Gratis</strong><span>Consulta enlaces de búsqueda</span></div></section>
+<section class="hero"><div class="inner"><div class="eyebrow">COMPRAS INTELIGENTES EN ESTADOS UNIDOS</div><h1>Encuentra dónde<br>comprar mejor.</h1><p>Busca un producto y compara resultados y precios directamente aquí. Estamos preparando conexiones autorizadas con los catálogos de las tiendas.</p><form class="searchbox" id="searchForm"><input id="query" type="search" placeholder="Ej. iPhone 16 Pro, taladro DeWalt, TV Samsung…" required><button type="submit">Buscar producto →</button></form><div class="hint">Consejo: escribe marca + modelo para obtener resultados más precisos.</div></div></section>
+<main class="wrap"><section class="metrics"><div class="metric"><strong>10 tiendas</strong><span>Principales comercios de EE. UU.</span></div><div class="metric"><strong>Sin precios falsos</strong><span>Transparencia sobre los datos</span></div><div class="metric"><strong>Gratis</strong><span>Comparación en una sola página</span></div></section>
 <div class="layout"><aside class="panel"><h2>Tiendas disponibles</h2><div class="storelist" id="storeList"></div><p class="smallnote">Costco y Sam’s Club pueden requerir membresía. La disponibilidad, el precio y el envío dependen de cada tienda y ubicación.</p></aside>
 <section class="maincol"><div class="tabs"><button class="tab active" data-tab="compare">Comparar</button><button class="tab" data-tab="deals">Ofertas</button><button class="tab" data-tab="about">Cómo funciona</button></div>
-<div class="content"><div id="comparePanel"><div class="status"><div>ⓘ</div><div><b>Transparencia de precios</b>Esta versión abre búsquedas del producto en las tiendas. Todavía no está conectada a fuentes/API de precios en tiempo real; por eso no muestra importes inventados ni afirma cuál tienda es la más barata.</div></div><div id="results" class="empty"><div class="emptyicon">🛍️</div><h2 class="results-title">¿Qué estás buscando?</h2><p class="muted">Escribe un producto arriba para ver accesos directos a las tiendas.</p></div>
+<div class="content"><div id="comparePanel"><div class="status"><div>ⓘ</div><div><b>Transparencia de precios</b>La búsqueda ya no te enviará a diez páginas distintas. Para mostrar precios reales aquí, cada tienda debe tener una conexión de catálogo/API autorizada. No mostramos precios inventados ni resultados simulados.</div></div><div id="results" class="empty"><div class="emptyicon">🛍️</div><h2 class="results-title">¿Qué estás buscando?</h2><p class="muted">Escribe un producto para consultar el estado de las fuentes de precios.</p></div>
 <div class="price-tool">
   <h2 class="results-title">Comparador de precios</h2>
-  <p class="muted">Abre las tiendas, consulta el precio actual y registra aquí el precio y envío que encuentres. Compara el total sin datos inventados.</p>
+  <p class="muted">Mientras activamos las conexiones automáticas, puedes registrar precios verificados y compararlos aquí.</p>
   <form id="priceForm" class="price-form">
     <select id="priceStore" aria-label="Tienda"><option>Amazon</option><option>Walmart</option><option>Best Buy</option><option>Target</option><option>Costco</option><option>Sam’s Club</option><option>Home Depot</option><option>Lowe’s</option><option>B&H Photo</option><option>Newegg</option></select>
     <input id="itemPrice" type="number" min="0" step="0.01" placeholder="Precio ($)" aria-label="Precio" required>
@@ -29,7 +29,7 @@
   <p class="smallnote">Los importes los introduces tú después de verificarlos en la tienda. Los impuestos pueden variar según tu dirección y se deben confirmar antes de comprar. Los datos se guardan solamente en este navegador.</p>
 </div></div>
 <div id="dealsPanel" class="hidden"><div class="dealbox"><div class="emptyicon">🏷️</div><h2 class="results-title">Ofertas verificadas</h2><p class="muted">Esta sección se activará cuando conectemos fuentes de precios y descuentos verificables. No publicaremos ofertas simuladas.</p></div></div>
-<div id="aboutPanel" class="hidden"><h2 class="results-title">Cómo funciona ComparaUSA</h2><ol><li>Escribe el nombre o modelo exacto del producto.</li><li>Abre la búsqueda del producto en las tiendas participantes.</li><li>Compara precio, impuestos, envío, disponibilidad y membresía antes de comprar.</li></ol><p class="muted">La comparación automática requiere acuerdos o APIs autorizadas de datos comerciales. Esta web no extrae datos privados ni garantiza precios de terceros.</p></div>
+<div id="aboutPanel" class="hidden"><h2 class="results-title">Cómo funciona ComparaUSA</h2><ol><li>Escribe el nombre o modelo exacto del producto.</li><li>Compara dentro de ComparaUSA los precios recibidos de las tiendas conectadas.</li><li>Revisa envío, impuestos, disponibilidad y membresía antes de comprar.</li></ol><p class="muted">La comparación automática requiere acuerdos o APIs autorizadas de datos comerciales. Esta web no extrae datos privados ni garantiza precios de terceros.</p></div>
 </div></section></div>
 <footer class="footer"><div class="footrow"><span>© <span id="year"></span> ComparaUSA. Información sujeta a cambios en cada comercio.</span><span><a href="mailto:hola@compara-usa.example">Contacto</a> · Sitio independiente, no afiliado a las tiendas listadas.</span></div></footer></main>
 <script>
@@ -79,31 +79,33 @@ function runSearch() {
 
   const heading = document.createElement("h2");
   heading.className = "results-title";
-  heading.textContent = 'Tiendas para "' + query + '"';
+  heading.textContent = 'Resultados para "' + query + '"';
   const description = document.createElement("p");
   description.className = "muted";
-  description.textContent = "Elige una tienda para consultar sus resultados y precios actuales.";
+  description.textContent = "Vista unificada de tiendas. Las fuentes automáticas se habilitarán conforme se apruebe el acceso a sus catálogos.";
   const grid = document.createElement("div");
   grid.className = "retailergrid";
 
   shops.forEach(shop => {
-    const link = document.createElement("a");
-    link.className = "retailer";
-    link.href = shop.url(query);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    const card = document.createElement("div");
+    card.className = "retailer";
+    card.style.cursor = "default";
     const label = document.createElement("b");
     label.textContent = shop.name;
-    const action = document.createElement("span");
-    action.textContent = "Buscar ↗";
-    link.append(label, action);
-    grid.appendChild(link);
+    const state = document.createElement("span");
+    state.textContent = "Precio no disponible";
+    state.style.color = "#8a5b13";
+    state.style.fontSize = "11px";
+    card.append(label, state);
+    grid.appendChild(card);
   });
 
-  results.append(heading, description, grid);
+  const note = document.createElement("p");
+  note.className = "smallnote";
+  note.textContent = "No hay todavía conexiones autorizadas de precios en tiempo real en esta versión. Por eso no se muestran importes ni ofertas inventadas.";
+  results.append(heading, description, grid, note);
   results.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
-
 form.addEventListener("submit", event => {
   event.preventDefault();
   runSearch();
