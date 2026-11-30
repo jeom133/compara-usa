@@ -12,11 +12,11 @@
 </style></head>
 <body>
 <header class="top"><div class="nav"><div class="logo">🔎 Compara<i>USA</i></div><div class="navtag">COMPARA · DECIDE · AHORRA</div></div></header>
-<section class="hero"><div class="inner"><div class="eyebrow">COMPRAS INTELIGENTES EN ESTADOS UNIDOS</div><h1>Encuentra dónde<br>comprar mejor.</h1><p>Busca un producto y compara resultados y precios directamente aquí. Estamos preparando conexiones autorizadas con los catálogos de las tiendas.</p><form class="searchbox" id="searchForm"><input id="query" type="search" placeholder="Ej. iPhone 16 Pro, taladro DeWalt, TV Samsung…" required><button type="submit">Buscar producto →</button></form><div class="hint">Consejo: escribe marca + modelo para obtener resultados más precisos.</div></div></section>
-<main class="wrap"><section class="metrics"><div class="metric"><strong>10 tiendas</strong><span>Principales comercios de EE. UU.</span></div><div class="metric"><strong>Sin precios falsos</strong><span>Transparencia sobre los datos</span></div><div class="metric"><strong>Gratis</strong><span>Comparación en una sola página</span></div></section>
+<section class="hero"><div class="inner"><div class="eyebrow">COMPRAS INTELIGENTES EN ESTADOS UNIDOS</div><h1>Encuentra dónde<br>comprar mejor.</h1><p>Busca un producto y revisa qué precios públicos aparecen para las tiendas participantes. Los comercios sin resultados se identifican claramente.</p><form class="searchbox" id="searchForm"><input id="query" type="search" placeholder="Ej. iPhone 16 Pro, taladro DeWalt, TV Samsung…" required><button type="submit">Buscar producto →</button></form><div class="hint">Consejo: escribe marca + modelo para obtener resultados más precisos.</div></div></section>
+<main class="wrap"><section class="metrics"><div class="metric"><strong>10 tiendas objetivo</strong><span>Solo comercios identificados en la fuente</span></div><div class="metric"><strong>Sin precios falsos</strong><span>Transparencia sobre los datos</span></div><div class="metric"><strong>Gratis</strong><span>Comparación en una sola página</span></div></section>
 <div class="layout"><aside class="panel"><h2>Tiendas disponibles</h2><div class="storelist" id="storeList"></div><p class="smallnote">Costco y Sam’s Club pueden requerir membresía. La disponibilidad, el precio y el envío dependen de cada tienda y ubicación.</p></aside>
 <section class="maincol"><div class="tabs"><button class="tab active" data-tab="compare">Comparar</button><button class="tab" data-tab="deals">Ofertas</button><button class="tab" data-tab="about">Cómo funciona</button></div>
-<div class="content"><div id="comparePanel"><div class="status"><div>ⓘ</div><div><b>Transparencia de precios</b>La búsqueda ya no te enviará a diez páginas distintas. Para mostrar precios reales aquí, cada tienda debe tener una conexión de catálogo/API autorizada. No mostramos precios inventados ni resultados simulados.</div></div><div id="results" class="empty"><div class="emptyicon">🛍️</div><h2 class="results-title">¿Qué estás buscando?</h2><p class="muted">Escribe un producto para consultar el estado de las fuentes de precios.</p></div>
+<div class="content"><div id="comparePanel"><div class="status"><div>ⓘ</div><div><b>Transparencia de precios</b>Los precios provienen de Google Shopping; no son conexiones directas ni feeds oficiales de cada tienda. Una tienda sin resultados no se considera verificada.</div></div><div id="results" class="empty"><div class="emptyicon">🛍️</div><h2 class="results-title">¿Qué estás buscando?</h2><p class="muted">Escribe un producto para consultar el estado de las fuentes de precios.</p></div>
 <div class="price-tool">
   <h2 class="results-title">Comparador de precios</h2>
   <p class="muted">Mientras activamos las conexiones automáticas, puedes registrar precios verificados y compararlos aquí.</p>
@@ -83,20 +83,45 @@ async function runSearch() {
     const data=await response.json(); const offers=Array.isArray(data.offers)?data.offers:[];
     results.replaceChildren(heading);
     if(!offers.length){const empty=document.createElement("div");empty.className="search-state";empty.textContent="No encontramos ofertas verificables. Prueba con marca y modelo exactos.";results.appendChild(empty);return;}
-    const summary=document.createElement("p");summary.className="muted";summary.textContent=offers.length+" ofertas encontradas. Los precios y existencias pueden cambiar.";results.appendChild(summary);
-    const grid=document.createElement("div");grid.className="product-results";
-    offers.forEach(o=>{
-      const card=document.createElement("article");card.className="product-card";
-      if(o.image){const img=document.createElement("img");img.src=o.image;img.alt=o.title||"Producto";img.loading="lazy";img.referrerPolicy="no-referrer";card.appendChild(img);}
-      const body=document.createElement("div");const title=document.createElement("h3");title.textContent=o.title||"Producto";
-      const merchant=document.createElement("div");merchant.className="product-meta";merchant.textContent=o.merchant||"Comercio no identificado";
-      const price=document.createElement("div");price.className="product-price";price.textContent=o.price||"Precio no disponible";body.append(title,merchant,price);
-      if(o.delivery){const d=document.createElement("div");d.className="product-meta";d.textContent=o.delivery;body.appendChild(d);}
-      if(o.rating){const r=document.createElement("div");r.className="product-meta";r.textContent="★ "+o.rating+(o.reviews?" · "+o.reviews+" reseñas":"");body.appendChild(r);}
-      if(o.url){const a=document.createElement("a");a.className="product-link";a.href=o.url;a.target="_blank";a.rel="noopener noreferrer sponsored";a.textContent="Ver oferta ↗";body.appendChild(a);}
-      card.appendChild(body);grid.appendChild(card);
+    const summary=document.createElement("p");summary.className="muted";summary.textContent=offers.length+" ofertas encontradas en Google Shopping. Los precios y existencias pueden cambiar.";results.appendChild(summary);
+    const storeGrid=document.createElement("div");storeGrid.className="retailergrid";
+    const retailerNames=["Amazon","Walmart","Best Buy","Target","Costco","Sam’s Club","Home Depot","Lowe’s","B&H Photo","Newegg"];
+    retailerNames.forEach(name=>{
+      const matches=offers.filter(o=>o.retailer===name);
+      const section=document.createElement("section");section.className="panel";
+      const heading=document.createElement("h3");heading.style.margin="0 0 8px";heading.style.fontSize="14px";heading.textContent=name;section.appendChild(heading);
+      if(!matches.length){const none=document.createElement("p");none.className="smallnote";none.textContent="Sin precio identificado en esta búsqueda.";section.appendChild(none);}
+      else{
+        matches.sort((a,b)=>(a.numeric_price??Number.MAX_SAFE_INTEGER)-(b.numeric_price??Number.MAX_SAFE_INTEGER));
+        matches.slice(0,3).forEach(o=>{
+          const item=document.createElement("div");item.style.borderTop="1px solid #edf0f4";item.style.padding="9px 0";
+          const title=document.createElement("div");title.style.fontSize="12px";title.style.fontWeight="700";title.textContent=o.title||"Producto";
+          const price=document.createElement("div");price.className="product-price";price.style.fontSize="17px";price.textContent=o.price||"Precio no disponible";
+          const detail=document.createElement("div");detail.className="product-meta";detail.textContent=o.delivery||"Precio mostrado por Google Shopping";item.append(title,price,detail);
+          if(o.image){const img=document.createElement("img");img.src=o.image;img.alt=o.title||"Producto";img.loading="lazy";img.referrerPolicy="no-referrer";img.style.width="64px";img.style.height="64px";img.style.objectFit="contain";item.appendChild(img);}
+          if(o.url){const a=document.createElement("a");a.className="product-link";a.href=o.url;a.target="_blank";a.rel="noopener noreferrer sponsored";a.textContent="Ver oferta ↗";item.appendChild(a);}
+          section.appendChild(item);
+        });
+      }
+      storeGrid.appendChild(section);
     });
-    results.appendChild(grid);const note=document.createElement("p");note.className="smallnote";note.textContent="Fuente: Google Shopping vía proveedor API. Confirma modelo, vendedor, envío, impuestos y disponibilidad antes de comprar.";results.appendChild(note);
+    results.appendChild(storeGrid);
+    const others=offers.filter(o=>!o.retailer);
+    if(others.length){
+      const otherTitle=document.createElement("h3");otherTitle.textContent="Otros vendedores encontrados";otherTitle.style.margin="20px 0 8px";results.appendChild(otherTitle);
+      const otherGrid=document.createElement("div");otherGrid.className="product-results";
+      others.slice(0,8).forEach(o=>{
+        const card=document.createElement("article");card.className="product-card";
+        if(o.image){const img=document.createElement("img");img.src=o.image;img.alt=o.title||"Producto";img.loading="lazy";img.referrerPolicy="no-referrer";card.appendChild(img);}
+        const body=document.createElement("div");const title=document.createElement("h3");title.textContent=o.title||"Producto";
+        const merchant=document.createElement("div");merchant.className="product-meta";merchant.textContent=o.merchant||"Vendedor no identificado";
+        const price=document.createElement("div");price.className="product-price";price.textContent=o.price||"Precio no disponible";body.append(title,merchant,price);
+        if(o.url){const a=document.createElement("a");a.className="product-link";a.href=o.url;a.target="_blank";a.rel="noopener noreferrer sponsored";a.textContent="Ver oferta ↗";body.appendChild(a);}
+        card.appendChild(body);otherGrid.appendChild(card);
+      });
+      results.appendChild(otherGrid);
+    }
+    const note=document.createElement("p");note.className="smallnote";note.textContent="Fuente: Google Shopping vía SerpApi · Consulta: "+(data.fetched_at?new Date(data.fetched_at).toLocaleString("es-US"):"hora no disponible")+". No son conexiones directas con las tiendas. Verifica modelo, vendedor, envío, impuestos y disponibilidad antes de comprar.";results.appendChild(note);
   } catch(err){state.textContent=err.message||"No se pudo consultar el servicio de precios.";}
 }
 form.addEventListener("submit", event => {
